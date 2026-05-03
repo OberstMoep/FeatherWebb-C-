@@ -1,0 +1,9 @@
+# Build directories
+build/
+out/
+
+# Python environments
+.venv/
+
+# IDE files
+.vs/

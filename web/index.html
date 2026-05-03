@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My C++ Web UI</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        button { padding: 15px 30px; font-size: 16px; cursor: pointer; }
+        #result { margin-top: 20px; font-weight: bold; color: green; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to the C++ Backend</h1>
+    
+    <input type="text" id="nameInput" placeholder="Enter your name" style="padding: 10px; margin-right: 10px; font-size: 16px;">
+    <button id="actionBtn">Click Me to Trigger C++</button>
+    
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('actionBtn').addEventListener('click', async () => {
+            const resultDiv = document.getElementById('result');
+            const nameVal = document.getElementById('nameInput').value || "Anonymous";
+            resultDiv.textContent = "Sending request to C++...";
+            
+            // Use URLSearchParams to send data natively as application/x-www-form-urlencoded
+            const formData = new URLSearchParams();
+            formData.append("name", nameVal);
+
+            try {
+                const response = await fetch('/api/button-click', { 
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                resultDiv.textContent = `Backend says: ${data.message}`;
+            } catch (error) {
+                resultDiv.textContent = "Error communicating with backend.";
+                resultDiv.style.color = "red";
+            }
+        });
+    </script>
+</body>
+</html>
