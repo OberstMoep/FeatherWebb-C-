@@ -36,8 +36,9 @@ int main() {
         std::string reversed_name = process_data_in_cpp(user_name);
         std::string msg = "Hello " + user_name + "! Your name reversed by native C++ is: " + reversed_name;
 
-        // Send a JSON response back to the Web UI.
-        res.set_content("{\"status\": \"success\", \"message\": \"" + msg + "\"}", "application/json");
+        // Construct JSON using C++ Raw String Literals for perfect readability
+        std::string json_response = R"({"status": "success", "message": ")" + msg + R"("})";
+        res.set_content(json_response, "application/json");
     });
 
     std::cout << "Starting server on http://localhost:8080..." << std::endl;
